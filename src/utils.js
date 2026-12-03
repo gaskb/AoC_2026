@@ -102,6 +102,14 @@ class Utils {
     }
     return counts;
   };
+
+  static distanzaDestra = (pattern, fromChar, toChar) => {
+    const from = pattern.indexOf(fromChar);
+    const to = pattern.indexOf(toChar);
+    const n = pattern.length;
+
+    return ((to - from + n) % n) || n;
+  };
 }
 
 export default Utils;

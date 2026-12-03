@@ -48,3 +48,17 @@ test("countFrequencies counts occurrences and handles empty arrays", () => {
   const empty = Utils.countFrequencies([]);
   assert.equal(empty.size, 0);
 });
+
+test("distanzaDestra computes forward and wrap-around circular distances", () => {
+  const pattern = "roygbv";
+  assert.equal(Utils.distanzaDestra(pattern, "r", "o"), 1);
+  assert.equal(Utils.distanzaDestra(pattern, "v", "r"), 1);
+  assert.equal(Utils.distanzaDestra(pattern, "y", "r"), 4);
+  assert.equal(Utils.distanzaDestra(pattern, "r", "b"), 4);
+});
+
+test("distanzaDestra returns full pattern length when start and end match", () => {
+  assert.equal(Utils.distanzaDestra("roygbv", "r", "r"), 6);
+  assert.equal(Utils.distanzaDestra("roygbv", "b", "b"), 6);
+  assert.equal(Utils.distanzaDestra("abc", "a", "a"), 3);
+});
